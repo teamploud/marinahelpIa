@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Subscription App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="dashboard">
+  <main class="page">
+    <div class="card card-dashboard">
+      <div class="page-header">
+        <h1>My Dashboard</h1>
+        <button id="logoutButton" class="button button-secondary">Log out</button>
+      </div>
+      <section class="dashboard-panel">
+        <h2>Account</h2>
+        <p><strong>Email:</strong> <span id="userEmail"></span></p>
+        <p><strong>Current plan:</strong> <span id="userPlan"></span></p>
+        <p><strong>Subscription status:</strong> <span id="userStatus"></span></p>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Manage subscription</h2>
+        <div id="subscriptionActions"></div>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

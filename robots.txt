@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://document-sorting-app.github.io/sitemap.xml

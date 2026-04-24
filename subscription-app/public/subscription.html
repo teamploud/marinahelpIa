@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose a Plan - Subscription App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="subscription">
+  <main class="page page-centered">
+    <div class="card">
+      <h1>Choose your plan</h1>
+      <div class="plan-grid">
+        <article class="plan-card">
+          <h2>Free plan</h2>
+          <p>Perfect for testing the app and seeing dashboard controls.</p>
+          <p class="plan-price">$0 / month</p>
+          <ul>
+            <li>Basic access</li>
+            <li>No recurring billing</li>
+          </ul>
+        </article>
+
+        <article class="plan-card plan-highlight">
+          <h2>Premium</h2>
+          <p>Unlock premium features with recurring billing.</p>
+          <p class="plan-price">Choose monthly or yearly</p>
+          <div class="radio-group">
+            <label><input type="radio" name="billing" value="monthly" checked /> Monthly</label>
+            <label><input type="radio" name="billing" value="yearly" /> Yearly</label>
+          </div>
+          <button id="subscribeButton" class="button button-primary">Subscribe</button>
+          <p class="field-note">Returns to app after payment.</p>
+        </article>
+      </div>
+      <p class="field-note"><a href="/dashboard.html">Back to dashboard</a></p>
+      <p id="subscriptionMessage" class="form-error"></p>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

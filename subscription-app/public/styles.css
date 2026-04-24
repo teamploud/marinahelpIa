@@ -1,0 +1,179 @@
+:root {
+  --bg: #edf2f7;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --muted: #4a5568;
+  --primary: #2b6cb0;
+  --primary-dark: #2c5282;
+  --danger: #e53e3e;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.page-centered {
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(520px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.card-dashboard {
+  max-width: 900px;
+}
+
+.page-header {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+h1,
+h2,
+label {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 2.4vw, 2.7rem);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input[type='email'],
+input[type='password'] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f7fafc;
+  color: var(--text);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button-secondary {
+  background: #edf2f7;
+  color: var(--text);
+}
+
+.button:hover {
+  opacity: 0.95;
+}
+
+.field-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form-error {
+  min-height: 1.25em;
+  color: var(--danger);
+}
+
+.plan-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.plan-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  background: #fff;
+}
+
+.plan-highlight {
+  border-color: var(--primary);
+  box-shadow: 0 20px 40px rgba(66, 153, 225, 0.12);
+}
+
+.plan-price {
+  margin: 16px 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.dashboard-panel {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #f7fafc;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+
+.dashboard-panel p {
+  margin: 12px 0;
+}
+
+#subscriptionActions {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 800px) {
+  .plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Test</title>
+</head>
+<body>
+    <h1>AI Test</h1>
+    <div id="output"></div>
+
+    <script>
+        // AI Learning System
+        let aiLearnedPatterns = {};
+        let aiTrainingData = [];
+        let aiConfidenceThreshold = 0.7;
+
+        // Extract features from filename for AI learning
+        function extractFeatures(filename) {
+            const features = {
+                words: [],
+                extensions: [],
+                patterns: [],
+                length: filename.length,
+                hasNumbers: /\d/.test(filename),
+                hasUnderscore: filename.includes('_'),
+                hasDash: filename.includes('-'),
+                hasDots: (filename.match(/\./g) || []).length,
+                case: filename === filename.toLowerCase() ? 'lower' : 
+                      filename === filename.toUpperCase() ? 'upper' : 'mixed'
+            };
+
+            // Extract words (split by common separators)
+            const cleanName = filename.toLowerCase().replace(/\.[^.]+$/, ''); // Remove extension
+            const words = cleanName.split(/[\s_\-]+/).filter(word => word.length > 0);
+            features.words = words;
+
+            // Extract patterns
+            if (filename.includes('_')) features.patterns.push('underscore');
+            if (filename.includes('-')) features.patterns.push('dash');
+            if (filename.includes(' ')) features.patterns.push('space');
+            if (/^\d/.test(filename)) features.patterns.push('starts_with_number');
+            if (filename.includes('cv') || filename.includes('resume')) features.patterns.push('cv_pattern');
+            if (filename.includes('recette') || filename.includes('recipe')) features.patterns.push('recipe_pattern');
+
+            return features;
+        }
+
+        // AI learns from user categorizations
+        function aiLearn(filename, category, confidence = 1.0) {
+            const features = extractFeatures(filename);
+            
+            // Add to training data
+            aiTrainingData.push({
+                filename: filename.toLowerCase(),
+                category: category,
+                features: features,
+                timestamp: Date.now()
+            });
+
+            // Update learned patterns
+            features.words.forEach(word => {
+                if (!aiLearnedPatterns[word]) {
+                    aiLearnedPatterns[word] = {};
+                }
+                if (!aiLearnedPatterns[word][category]) {
+                    aiLearnedPatterns[word][category] = 0;
+                }
+                aiLearnedPatterns[word][category] += confidence;
+            });
+
+            // Learn from patterns
+            features.patterns.forEach(pattern => {
+                const patternKey = `pattern_${pattern}`;
+                if (!aiLearnedPatterns[patternKey]) {
+                    aiLearnedPatterns[patternKey] = {};
+                }
+                if (!aiLearnedPatterns[patternKey][category]) {
+                    aiLearnedPatterns[patternKey][category] = 0;
+                }
+                aiLearnedPatterns[patternKey][category] += confidence;
+            });
+
+            // Learn from extensions
+            const ext = getFileExtension(filename);
+            if (ext) {
+                const extKey = `ext_${ext}`;
+                if (!aiLearnedPatterns[extKey]) {
+                    aiLearnedPatterns[extKey] = {};
+                }
+                if (!aiLearnedPatterns[extKey][category]) {
+                    aiLearnedPatterns[extKey][category] = 0;
+                }
+                aiLearnedPatterns[extKey][category] += confidence;
+            }
+
+            console.log(`🤖 AI learned: "${filename}" → ${category}`);
+        }
+
+        // AI predicts category based on learned patterns
+        function aiPredict(filename) {
+            const features = extractFeatures(filename);
+            const scores = {};
+
+            // Initialize scores for all categories
+            const categories = ['Cuisine', 'Documents Importants', 'Jardin', 'Documents', 'Électronique'];
+            categories.forEach(cat => {
+                scores[cat] = 0;
+            });
+            scores['Autres'] = 0;
+
+            let totalEvidence = 0;
+
+            // Score based on learned words
+            features.words.forEach(word => {
+                if (aiLearnedPatterns[word]) {
+                    Object.entries(aiLearnedPatterns[word]).forEach(([cat, score]) => {
+                        scores[cat] += score;
+                        totalEvidence += score;
+                    });
+                }
+            });
+
+            // Score based on patterns
+            features.patterns.forEach(pattern => {
+                const patternKey = `pattern_${pattern}`;
+                if (aiLearnedPatterns[patternKey]) {
+                    Object.entries(aiLearnedPatterns[patternKey]).forEach(([cat, score]) => {
+                        scores[cat] += score * 0.5; // Patterns are less specific
+                        totalEvidence += score * 0.5;
+                    });
+                }
+            });
+
+            // Score based on extensions
+            const ext = getFileExtension(filename);
+            if (ext) {
+                const extKey = `ext_${ext}`;
+                if (aiLearnedPatterns[extKey]) {
+                    Object.entries(aiLearnedPatterns[extKey]).forEach(([cat, score]) => {
+                        scores[cat] += score * 2; // Extensions are very specific
+                        totalEvidence += score * 2;
+                    });
+                }
+            }
+
+            // Find best category
+            let bestCategory = null;
+            let bestScore = 0;
+
+            Object.entries(scores).forEach(([cat, score]) => {
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestCategory = cat;
+                }
+            });
+
+            // Calculate confidence
+            const confidence = totalEvidence > 0 ? bestScore / totalEvidence : 0;
+
+            return {
+                category: bestCategory,
+                confidence: confidence,
+                scores: scores
+            };
+        }
+
+        // Get file extension
+        function getFileExtension(filename) {
+            return '.' + filename.split('.').pop().toLowerCase();
+        }
+
+        // Test the AI
+        function runTest() {
+            const output = document.getElementById('output');
+            
+            // Teach AI some patterns
+            aiLearn('cv_developpeur.pdf', 'Documents Importants', 1.0);
+            aiLearn('recette_pizza.txt', 'Cuisine', 1.0);
+            aiLearn('guide_jardin.pdf', 'Jardin', 1.0);
+            
+            // Test predictions
+            const tests = [
+                'cv_graphiste.pdf',
+                'recette_tarte.txt', 
+                'conseils_jardinage.pdf',
+                'facture_internet.pdf',
+                'unknown_file.xyz'
+            ];
+            
+            let html = '<h2>AI Test Results</h2>';
+            html += `<p>Patterns learned: ${Object.keys(aiLearnedPatterns).length}</p>`;
+            html += `<p>Training examples: ${aiTrainingData.length}</p>`;
+            
+            tests.forEach(file => {
+                const prediction = aiPredict(file);
+                html += `<p><strong>${file}</strong> → ${prediction.category} (${Math.round(prediction.confidence * 100)}% confidence)</p>`;
+            });
+            
+            output.innerHTML = html;
+        }
+
+        // Run test when page loads
+        window.onload = runTest;
+    </script>
+</body>
+</html>

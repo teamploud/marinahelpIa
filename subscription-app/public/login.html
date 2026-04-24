@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Subscription App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="login">
+  <main class="page page-centered">
+    <div class="card">
+      <h1>Log In</h1>
+      <form id="loginForm" class="form-grid">
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Password<input type="password" name="password" required minlength="6" /></label>
+        <p id="loginError" class="form-error"></p>
+        <button type="submit" class="button button-primary">Log In</button>
+      </form>
+      <p class="field-note">New here? <a href="/signup.html">Create an account</a>.</p>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
